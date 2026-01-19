@@ -1,0 +1,370 @@
+/* Reset dan style dasar */
+
+:root {
+    --primary-color: #8D6E63; /* Cokelat Kayu */
+    --secondary-color: #5D4037; /* Cokelat Tua */
+    --accent-color: #D7CCC8; /* Krem Muda */
+    --bg-light: #FDFBF7; /* Putih Gading */
+    --text-dark: #3E2723;
+    --text-gray: #757575;
+    --white: #ffffff;
+    --shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Pastikan import font ini di HTML head jika mau */
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+/* Header */
+header {
+    /* background-color: #d36231; */
+    color: #4d280f;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+header a img {
+    height: 80px;
+    width: auto;
+    display: block;
+} 
+
+header h1 {
+    margin: 0;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+header nav ul li a:hover {
+    color:var();
+}
+
+header nav ul li a {
+    color: #4d280f;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.4s ease-in-out;
+}
+
+/* section tentang */
+.about-section {
+    padding: 5rem 0;
+    background-color: var(--bg-light); /* Latar belakang agak krem */
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap: wrap; /* Agar responsif di HP */
+}
+
+.about-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-text .subtitle {
+    color: var(--primary-color);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.about-text .description {
+    margin-bottom: 1.5rem;
+    color: var(--text-gray);
+}
+
+.about-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.02);
+}
+
+/* Tombol */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+
+#home {
+    background: linear-gradient(135deg, #fffbf0 50%, #4d280f 100%); 
+    height: 100vh; 
+    padding: 0 10%; 
+    display: flex;
+    align-items: center; 
+    justify-content: space-between; 
+}
+
+#home ::content {
+    max-width: 50%;
+}
+
+#home .content h2 {
+    font-size: 3.5rem;
+    color: #4d280f;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+#home .content p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+#home-image {
+    width: 45%;
+    text-align: right;
+}
+
+.home-image img {
+    width: 100%; /* Gambar ngikutin lebar kotaknya */
+    max-width: 500px; /* Batas maksimal biar gak raksasa */
+    border-radius: 20px 0 20px 0; /* Variasi sudut tumpul estetik */
+    box-shadow: 20px 20px 0px rgba(77, 40, 15, 0.1); /* Bayangan kotak artistik */
+    animation: float 3s ease-in-out infinite; /* Efek melayang dikit */
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* tentang kami */
+#tentang h2 {
+    color: #4d280f;
+}
+
+
+/* Sections */
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* --- PRODUCTS SECTION STYLES --- */
+.products-section {
+    padding: 5rem 0;
+    background-color: var(--white);
+}
+
+.product-grid {
+    display: grid;
+    /* Grid otomatis: menyesuaikan jumlah kolom berdasarkan lebar layar */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 2rem;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #eee;
+}
+
+.product-card:hover {
+    transform: translateY(-10px); /* Efek kartu naik saat di-hover */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.product-image {
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Agar gambar tidak gepeng */
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1); /* Efek zoom gambar */
+}
+
+/* Label Kecil (Best Seller / New) */
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
+
+.product-cat {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.btn-icon {
+    background-color: var(--bg-light);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    /* PENTING: Tambahkan 3 baris ini agar icon pas di tengah & tidak ada garis bawah */
+    display: inline-flex;       /* Biar icon pas di tengah */
+    align-items: center;        /* Biar icon pas di tengah */
+    justify-content: center;    /* Biar icon pas di tengah */
+    text-decoration: none;      /* Biar HILANG garis bawah link-nya */
+}
+
+.btn-icon:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column-reverse; /* Gambar di atas teks pada HP */
+        text-align: center;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+}
+
+/* Form Kontak */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: auto;
+    gap: 10px;
+}
+
+input,
+textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px;
+    background-color: #f8b400;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e09e00;
+}
+
+/* Media Sosial di Kontak */
+.socials {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.socials a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.socials a img {
+    width: 30px;
+    height: 30px;
+}
+
+.socials a:hover {
+    transform: scale(1.1);
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+}
